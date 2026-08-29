@@ -1,21 +1,16 @@
-// components/TextInput/TextInput.tsx
-import React from 'react';
-import { TextInputProps } from '../../types';
- 
-export const TextInput: React.FC<TextInputProps> = ({
+import { useState, type ChangeEvent } from "react";
+import type { TextInputProps } from "../../types";
+
+export function TextInput({
   onTextChange,
-  placeholder = 'Start typing...',
-  initialValue = ''
-}) => {
-  return (
-    <div className="w-full">
-      <textarea
-        className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-        placeholder={placeholder}
-        defaultValue={initialValue}
-        onChange={(e) => onTextChange(e.target.value)}
-        rows={6}
-      />
-    </div>
-  );
-};
+  placeholder = "Start typing...",
+  initialValue = "",
+}: TextInputProps) {
+  const [text, setText] = useState(initialValue);
+
+  function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
+    const newText = event.target.value;
+
+    setText(newText);
+    onTextChange(newText);
+  }
