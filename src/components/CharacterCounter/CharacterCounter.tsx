@@ -20,3 +20,19 @@ export function CharacterCounter({
     wordCount: 0,
     readingTime: 0,
   });
+
+  const handleTextChange = useCallback((newText: string) => {
+    const trimmedText = newText.trim();
+
+    const wordCount =
+      trimmedText === "" ? 0 : trimmedText.split(/\s+/).length;
+
+    setText(newText);
+
+    setStats({
+      characterCount: newText.length,
+      wordCount,
+      readingTime: wordCount / WORDS_PER_MINUTE,
+    });
+  }, []);
+
