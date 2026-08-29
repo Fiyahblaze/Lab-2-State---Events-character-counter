@@ -13,3 +13,15 @@ export function StatsDisplay({
       .toString()
       .padStart(2, "0")}`;
   }
+
+   return (
+    <section
+      aria-live="polite"
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <div className="rounded-lg bg-blue-50 p-5 text-center">
+        <p className="text-sm font-semibold text-gray-600">Characters</p>
+        <p className="mt-2 text-3xl font-bold text-blue-700">
+          {stats.characterCount}
+        </p>
+      </div>
