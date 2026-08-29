@@ -31,3 +31,17 @@ export function StatsDisplay({
           {stats.wordCount}
         </p>
       </div>
+
+        {showReadingTime && (
+        <div className="rounded-lg bg-purple-50 p-5 text-center sm:col-span-2 lg:col-span-1">
+          <p className="text-sm font-semibold text-gray-600">
+            Reading Time
+          </p>
+          <p className="mt-2 text-3xl font-bold text-purple-700">
+            {formatReadingTime(stats.readingTime)}
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
