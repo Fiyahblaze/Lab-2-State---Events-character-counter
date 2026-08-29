@@ -25,3 +25,9 @@ export function StatsDisplay({
           {stats.characterCount}
         </p>
       </div>
+       <div className="rounded-lg bg-green-50 p-5 text-center">
+        <p className="text-sm font-semibold text-gray-600">Words</p>
+        <p className="mt-2 text-3xl font-bold text-green-700">
+          {stats.wordCount}
+        </p>
+      </div>
