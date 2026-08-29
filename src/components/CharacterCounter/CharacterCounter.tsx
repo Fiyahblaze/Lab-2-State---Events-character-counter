@@ -36,3 +36,29 @@ export function CharacterCounter({
     });
   }, []);
 
+   const wordProgress = Math.min(
+    (stats.wordCount / maxWords) * 100,
+    100,
+  );
+
+  const readingProgress = Math.min(
+    (stats.readingTime / targetReadingTime) * 100,
+    100,
+  );
+
+  function getWordMessage() {
+    if (stats.wordCount === 0) {
+      return "Start typing to track your progress.";
+    }
+
+    if (stats.wordCount < minWords) {
+      return `${minWords - stats.wordCount} more words needed to reach the minimum.`;
+    }
+
+    if (stats.wordCount > maxWords) {
+      return `You are ${stats.wordCount - maxWords} words over the maximum.`;
+    }
+
+    return "Your word count is within the goal.";
+  }
+  
